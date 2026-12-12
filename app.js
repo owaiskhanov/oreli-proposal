@@ -1,5 +1,5 @@
 /* ============================================================
-   Nutovia × Stalite — Horizontal presentation controller
+   Nutovia × Stalite - Horizontal presentation controller
    No vertical page scroll: slides move left/right.
    ============================================================ */
 (() => {

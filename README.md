@@ -1,4 +1,4 @@
-# Nutovia × Stalite — Growth & Sales Proposal
+# Nutovia × Stalite - Growth & Sales Proposal
 
 An eight-slide, left-moving presentation website for Nutovia's end-to-end sales and marketing plan. Built to be viewed as a deck rather than a vertically scrolling page.
 
@@ -9,6 +9,7 @@ An eight-slide, left-moving presentation website for Nutovia's end-to-end sales 
 - Generated product and campaign visuals in `assets/` and custom SVG iconography in the page.
 - Nutovia favicon set, web manifest, canonical URL, Open Graph and Twitter metadata, and a 1200×630 social share image.
 - Local DM Sans and Cormorant Garamond font files.
+- Thin, consistent line icons from Lucide v1.91.0, bundled locally in the SVG sprite. See `assets/icons-lucide-LICENSE.txt` for the ISC license.
 
 The canonical domain and sharing URLs are `https://nutovia.stalite.in/`.
 

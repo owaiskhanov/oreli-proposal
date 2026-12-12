@@ -41,6 +41,15 @@ test('manifest is branded for Nutovia and includes installable icon sizes', () =
   assert.ok(manifest.icons.some((icon) => icon.sizes === '512x512'));
 });
 
+test('copy uses no em dashes and uses the bundled thin Lucide icon sprite', () => {
+  const emDash = String.fromCharCode(0x2014);
+  assert.ok(!html.includes(emDash));
+  assert.ok(!css.includes(emDash));
+  assert.ok(!js.includes(emDash));
+  assert.equal((html.match(/<symbol id="icon-/g) || []).length, 20);
+  assert.match(css, /stroke-width:\s*1\.6/);
+});
+
 test('deck is horizontal, locked against vertical page scrolling, and navigable', () => {
   assert.match(css, /overflow:\s*hidden;\s*\/\* no vertical page scroll \*\//);
   assert.ok(css.includes('position: relative;') && css.includes('position: absolute;'));
