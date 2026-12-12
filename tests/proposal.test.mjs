@@ -43,8 +43,9 @@ test('manifest is branded for Nutovia and includes installable icon sizes', () =
 
 test('deck is horizontal, locked against vertical page scrolling, and navigable', () => {
   assert.match(css, /overflow:\s*hidden;\s*\/\* no vertical page scroll \*\//);
-  assert.ok(css.includes('flex: 0 0 100vw;'));
+  assert.ok(css.includes('position: relative;') && css.includes('position: absolute;'));
   assert.ok(css.includes('transition: transform .72s var(--deck-ease);'));
+  assert.ok(js.includes('slide.style.transform = `translate3d(${(i - index) * 100}vw, 0, 0)`;'));
   assert.ok(js.includes("case 'ArrowRight': case 'ArrowDown': case 'PageDown': case ' ':"));
   assert.ok(js.includes("case 'ArrowLeft': case 'ArrowUp': case 'PageUp':"));
   assert.ok(js.includes("deck.addEventListener('touchstart'"));

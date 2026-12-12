@@ -37,9 +37,9 @@
   });
 
   function render() {
-    deck.style.transform = `translateX(${-index * 100}vw)`;
     slides.forEach((slide, i) => {
       const active = i === index;
+      slide.style.transform = `translate3d(${(i - index) * 100}vw, 0, 0)`;
       slide.classList.toggle('is-active', active);
       slide.setAttribute('aria-hidden', active ? 'false' : 'true');
       if ('inert' in slide) {
