@@ -99,12 +99,9 @@
   deck.addEventListener('wheel', (e) => {
     const slide = slides[index];
     const scrollable = slide.scrollHeight > slide.clientHeight + 4;
-    // let the user scroll inside a slide that genuinely overflows
-    if (scrollable) {
-      const atTop = slide.scrollTop <= 0;
-      const atBottom = slide.scrollTop + slide.clientHeight >= slide.scrollHeight - 1;
-      if (!(e.deltaY < 0 && atTop) && !(e.deltaY > 0 && atBottom)) return;
-    }
+    // Vertical wheel gestures scroll overflowing slide content, never change slides.
+    // Horizontal wheel gestures remain available for deck navigation.
+    if (scrollable && Math.abs(e.deltaY) > Math.abs(e.deltaX)) return;
     e.preventDefault();
     if (wheelLock || locked) return;
     if (Math.abs(e.deltaY) < 8 && Math.abs(e.deltaX) < 8) return;

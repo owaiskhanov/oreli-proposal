@@ -54,6 +54,8 @@ test('deck is horizontal, locked against vertical page scrolling, and navigable'
   assert.match(css, /overflow:\s*hidden;\s*\/\* no vertical page scroll \*\//);
   assert.ok(css.includes('position: relative;') && css.includes('position: absolute;'));
   assert.ok(css.includes('transition: transform .72s var(--deck-ease);'));
+  assert.match(css, /@media \(max-width: 680px\)[\s\S]*?\.slide \{ overflow-x: hidden; overflow-y: auto;/);
+  assert.ok(js.includes('Vertical wheel gestures scroll overflowing slide content, never change slides.'));
   assert.ok(js.includes('slide.style.transform = `translate3d(${(i - index) * 100}vw, 0, 0)`;'));
   assert.ok(js.includes("case 'ArrowRight': case 'ArrowDown': case 'PageDown': case ' ':"));
   assert.ok(js.includes("case 'ArrowLeft': case 'ArrowUp': case 'PageUp':"));
