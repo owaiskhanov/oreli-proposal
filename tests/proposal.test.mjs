@@ -64,10 +64,13 @@ test('deck is horizontal, locked against vertical page scrolling, and navigable'
 });
 
 test('proposal includes the requested Nutovia sales content and generated visuals', async () => {
+  assert.ok(html.includes('srcset="assets/products-mobile.jpg"'));
+  assert.ok(html.includes('srcset="assets/combo-mobile.jpg"'));
+  assert.ok(css.includes('background-image: url("assets/hero-mobile.jpg")'));
   for (const phrase of ['palm-oil-free', '100g, 200g, 340g', 'zero refined sugar', 'health-conscious families', 'direct product links']) {
     assert.ok(html.includes(phrase), `Missing requested proposal detail: ${phrase}`);
   }
-  for (const file of ['hero.jpg', 'products.jpg', 'combo.jpg', 'meta-ads.jpg', 'seo.jpg', 'poppy-blue.jpg']) {
+  for (const file of ['hero.jpg', 'hero-mobile.jpg', 'products.jpg', 'products-mobile.jpg', 'combo.jpg', 'combo-mobile.jpg', 'meta-ads.jpg', 'seo.jpg', 'poppy-blue.jpg']) {
     assert.ok((await stat(new URL(`../assets/${file}`, import.meta.url))).size > 0, `Missing visual: ${file}`);
   }
 });

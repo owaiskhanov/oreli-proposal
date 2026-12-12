@@ -153,7 +153,7 @@
 
       <!-- SLIDE 1 - COVER -->
       <section class="slide slide--cover is-active" id="slide-0" data-slide="0" aria-label="Cover">
-        <div class="slide-bg" style="background-image:url('assets/hero.jpg')"></div>
+        <div class="slide-bg"></div>
         <div class="slide-scrim"></div>
         <div class="slide-inner cover-inner">
           <p class="kicker kicker--light" data-anim style="--d:80ms">Growth &amp; Sales Proposal</p>
@@ -185,7 +185,10 @@
           </div>
           <figure class="col-media" data-anim style="--d:160ms">
             <div class="media-card media-card--tall">
-              <img src="assets/products.jpg" alt="Nutovia peanut butter jars in 100g, 200g and 340g sizes" decoding="async" />
+              <picture>
+                <source media="(max-width: 680px)" srcset="assets/products-mobile.jpg" />
+                <img src="assets/products.jpg" alt="Nutovia peanut butter jars in 100g, 200g and 340g sizes" decoding="async" />
+              </picture>
             </div>
           </figure>
         </div>
@@ -224,7 +227,10 @@
           </div>
           <figure class="col-media" data-anim style="--d:160ms">
             <div class="media-card media-card--tall">
-              <img src="assets/combo.jpg" alt="A customizable Nutovia combo pack being built with jars and fruit" decoding="async" />
+              <picture>
+                <source media="(max-width: 680px)" srcset="assets/combo-mobile.jpg" />
+                <img src="assets/combo.jpg" alt="A customizable Nutovia combo pack being built with jars and fruit" decoding="async" />
+              </picture>
             </div>
           </figure>
         </div>
@@ -359,7 +365,7 @@
 
       <!-- SLIDE 8 - CLOSING / CTA -->
       <section class="slide slide--closing" id="slide-7" data-slide="7" aria-label="Let's grow Nutovia">
-        <div class="slide-bg" style="background-image:url('assets/hero.jpg')"></div>
+        <div class="slide-bg"></div>
         <div class="slide-scrim slide-scrim--soft"></div>
         <div class="slide-inner cover-inner cover-inner--center">
           <p class="kicker kicker--light" data-anim style="--d:80ms">Let&rsquo;s grow Nutovia</p>

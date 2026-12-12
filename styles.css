@@ -181,6 +181,7 @@ svg { display: block; }
 
 /* ================= COVER / CLOSING ================= */
 .slide--cover, .slide--closing { background: #efe6d6; }
+.slide--cover .slide-bg, .slide--closing .slide-bg { background-image: url("assets/hero.jpg"); }
 .slide-bg {
   position: absolute; inset: 0; z-index: 0;
   background-size: cover; background-position: center;
@@ -257,6 +258,7 @@ svg { display: block; }
   background: var(--accent-soft);
 }
 .media-card--tall { aspect-ratio: 4 / 5; }
+.media-card picture { display: block; width: 100%; height: 100%; }
 .media-card img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
 /* ================= CHIPS / CHANNEL FLOW ================= */
@@ -449,6 +451,11 @@ svg { display: block; }
   .doc-tag { display: none; }
   .feature-grid, .pillar-row, .journey { grid-template-columns: 1fr; }
   .journey { gap: 14px; }
+  .media-card, .media-card--tall { aspect-ratio: 4 / 5; }
+  .slide--cover .slide-bg, .slide--closing .slide-bg { background-image: url("assets/hero-mobile.jpg"); background-position: 70% center; }
+  .slide--cover .slide-scrim, .slide--closing .slide-scrim--soft {
+    background: linear-gradient(180deg, rgba(247,242,233,.9) 0%, rgba(247,242,233,.76) 42%, rgba(247,242,233,.14) 100%);
+  }
   .case-stats { flex-direction: column; }
   .a11y-hint { display: none; }
   .swipe-hint { bottom: calc(var(--nav-h) + 10px); font-size: 11px; }
