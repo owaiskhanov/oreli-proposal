@@ -12,7 +12,7 @@ const manifest = JSON.parse(await readFile(new URL('../site.webmanifest', import
 
  test('Nutovia proposal contains eight accessible horizontal presentation slides', () => {
   assert.equal((html.match(/<section class="slide/g) || []).length, 8);
-  for (const heading of ['Our Main Goal', 'Website revamp &amp; higher cart value', 'Rank first on Google', 'High-converting Meta ads', 'The complete customer journey', 'Poppy Blue Fragrances', 'More jars. Every cart.']) {
+  for (const heading of ['Our Main Goal', 'Website revamp &amp; higher cart value', 'Be easier to find on search', 'High-converting Meta ads', 'The complete customer journey', 'Poppy Blue Fragrances', 'More jars. Every cart.']) {
     assert.ok(html.includes(heading), `Missing slide content: ${heading}`);
   }
   assert.ok(html.includes('aria-label="Slide navigation"'));
@@ -68,11 +68,12 @@ test('deck is horizontal, locked against vertical page scrolling, and navigable'
 test('proposal includes the requested Nutovia sales content and generated visuals', async () => {
   assert.ok(html.includes('srcset="assets/products-mobile.jpg"'));
   assert.ok(html.includes('srcset="assets/combo-mobile.jpg"'));
+  assert.ok(html.includes('srcset="assets/seo-mobile.jpg"'));
   assert.ok(css.includes('background-image: url("assets/hero-mobile.jpg")'));
-  for (const phrase of ['palm-oil-free', '100g, 200g, 340g', 'zero refined sugar', 'health-conscious families', 'direct product links']) {
+  for (const phrase of ['palm-oil-free', '100g, 200g, 340g', 'zero refined sugar', 'health-conscious families', 'accurate details and links']) {
     assert.ok(html.includes(phrase), `Missing requested proposal detail: ${phrase}`);
   }
-  for (const file of ['hero.jpg', 'hero-mobile.jpg', 'products.jpg', 'products-mobile.jpg', 'combo.jpg', 'combo-mobile.jpg', 'meta-ads.jpg', 'seo.jpg', 'poppy-blue.jpg']) {
+  for (const file of ['hero.jpg', 'hero-mobile.jpg', 'products.jpg', 'products-mobile.jpg', 'combo.jpg', 'combo-mobile.jpg', 'meta-ads.jpg', 'seo.jpg', 'seo-mobile.jpg', 'poppy-blue.jpg']) {
     assert.ok((await stat(new URL(`../assets/${file}`, import.meta.url))).size > 0, `Missing visual: ${file}`);
   }
 });
