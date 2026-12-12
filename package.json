@@ -1,9 +1,9 @@
 {
-  "name": "oreli-proposal",
+  "name": "nutovia-growth-proposal",
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "A single-brand social media and performance marketing proposal for Orelli by Stalite.",
+  "description": "A horizontal sales and marketing presentation for Nutovia by Stalite.",
   "scripts": {
     "dev": "node server.mjs",
     "start": "node server.mjs",

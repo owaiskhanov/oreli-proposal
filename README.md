@@ -1,17 +1,16 @@
-# Orelli × Stalite — Marketing Proposal
+# Nutovia × Stalite — Growth & Sales Proposal
 
-A responsive, single-brand proposal for Orelli, by Stalite, with a branded entrance animation and two expandable service cards in a matching light-beige theme:
+An eight-slide, left-moving presentation website for Nutovia's end-to-end sales and marketing plan. Built to be viewed as a deck rather than a vertically scrolling page.
 
-- **Social media management:** ₹25,000/month. Three dropdowns covering monthly deliverables, premium brand positioning, and content strategy.
-- **Performance marketing:** ₹15,000/month. 10 concise points covering Meta + GPT audience targeting, creative, lead quality, and reporting.
+## Included
 
-Advertising spend is separate. ChatGPT advertising remains subject to market availability.
+- Horizontal slide navigation by arrow buttons, slide dots, keyboard (arrow keys, Space, Home/End, number keys), mouse wheel, and touch swipe.
+- Eight slides covering the cover, main goal, website revamp and cart value, SEO/AISO, Meta ads, customer journey, Poppy Blue Fragrances case study, and close.
+- Generated product and campaign visuals in `assets/` and custom SVG iconography in the page.
+- Nutovia favicon set, web manifest, canonical URL, Open Graph and Twitter metadata, and a 1200×630 social share image.
+- Local DM Sans and Cormorant Garamond font files.
 
-The header uses the Orelli header logo from `orelli.co.in` (saved locally as `assets/brand/ORELLI-header-logo.png`) and the supplied Stalite logo (`https://www.stalite.in/logo.png`). Both logos share the same rendered height with automatic widths to preserve their aspect ratios; Stalite has a text fallback if the external image cannot load.
-
-The UI adapts the Orelli website palette to light beige: page and both cards `#F5EFE6`, deep text `#1A1A1A`, borders `#DED5C8`, footer/detail panels `#EAE0D1`, and gold accent `#C9A96E` (with darker gold `#755A2E` for small text contrast). Headings use Cormorant Garamond; body text uses DM Sans.
-
-Sharing assets are included: a 1200×630 social share image (`assets/brand/social-share.png`), a favicon set (`favicon.ico`, 16/32/48 PNGs, Apple touch icon, 192/512 manifest icons), Open Graph/Twitter metadata, canonical URL, and `site.webmanifest`.
+The canonical domain and sharing URLs are `https://nutovia.stalite.in/`.
 
 ## Run
 
@@ -23,14 +22,9 @@ npm start
 
 Open http://localhost:3000. Set `PORT` to use another port. The server binds to `0.0.0.0` for preview compatibility.
 
-## Interactions
+## Navigation
 
-- On each page load, **Made for** introduces the Orelli logo with a blur fade-in. The label is compact and centered above the logo. After a short hold, the splash slides up and the proposal rises into view. Use **Skip intro** or press **Escape** to enter immediately.
-- The landing view is reset to the top before the proposal is revealed, so the page does not open slightly scrolled after the splash.
-- Reduced-motion preferences skip the animation. Without JavaScript, the proposal remains visible and usable. Printing always hides the splash and reveals the full proposal.
-- Open individual sections with their headings; use **Expand all / Collapse all** for the complete plan.
-- **Print / Save PDF** expands every section for printing and restores the previous view afterward.
-- Native disclosure controls support keyboard navigation and reduced-motion preferences.
+Use ← / →, ↑ / ↓, Space, Page Up / Page Down, Home / End, wheel, touch swipes, or the on-screen arrows and dots. Press F or use the fullscreen control to present fullscreen. Vertical page scrolling is disabled; a slide can use internal overflow only on very short screens.
 
 ## Check
 
@@ -38,5 +32,3 @@ Open http://localhost:3000. Set `PORT` to use another port. The server binds to 
 npm test
 node --check app.js
 ```
-
-Fonts are served locally. Their SIL Open Font Licenses are included in `assets/fonts/`.

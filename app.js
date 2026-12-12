@@ -1,147 +1,155 @@
-const sections = [...document.querySelectorAll('.accordion')];
-const expandButton = document.querySelector('#expand-all');
-const printButton = document.querySelector('#print-button');
-const splash = document.querySelector('#splash-screen');
-const splashSkip = document.querySelector('#splash-skip');
-const site = document.querySelector('#proposal-site');
-const proposalContent = document.querySelector('#proposal-content');
-const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-const scrollRestorationBeforeSplash = 'scrollRestoration' in window.history ? window.history.scrollRestoration : null;
-let statesBeforePrint = null;
-let splashStarted = false;
-let splashFinished = false;
-let splashCleaned = false;
-let splashFocusMain = false;
-let splashTimer = 0;
-let splashExitTimer = 0;
+/* ============================================================
+   Nutovia × Stalite — Horizontal presentation controller
+   No vertical page scroll: slides move left/right.
+   ============================================================ */
+(() => {
+  'use strict';
 
-function resetScrollToTop() {
-  const root = document.documentElement;
-  const previousBehavior = root.style.scrollBehavior;
-  root.style.scrollBehavior = 'auto';
-  window.scrollTo(0, 0);
-  root.style.scrollBehavior = previousBehavior;
-}
+  const deck = document.getElementById('deck');
+  const slides = Array.from(deck.querySelectorAll('.slide'));
+  const total = slides.length;
 
-function completeSplash(focusMain = splashFocusMain) {
-  if (splashCleaned) return;
-  splashCleaned = true;
-  window.clearTimeout(splashTimer);
-  window.clearTimeout(splashExitTimer);
-  splash.removeEventListener('transitionend', onSplashTransitionEnd);
-  site.inert = false;
-  site.removeAttribute('aria-hidden');
-  if (focusMain) proposalContent.focus({ preventScroll: true });
-  splash.hidden = true;
-  document.body.classList.remove('splash-active', 'splash-leaving');
-  resetScrollToTop();
-  window.requestAnimationFrame(() => {
-    resetScrollToTop();
-    if (scrollRestorationBeforeSplash !== null) window.history.scrollRestoration = scrollRestorationBeforeSplash;
+  const counterCurrent = document.getElementById('counter-current');
+  const counterTotal = document.getElementById('counter-total');
+  const progressBar = document.getElementById('progress-bar');
+  const dotsWrap = document.getElementById('dots');
+  const prevBtn = document.getElementById('nav-prev');
+  const nextBtn = document.getElementById('nav-next');
+  const fsBtn = document.getElementById('nav-fs');
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  let index = 0;
+  let locked = false;
+  const LOCK_MS = reducedMotion.matches ? 0 : 760;
+
+  counterTotal.textContent = String(total).padStart(2, '0');
+
+  /* ---- build dots ---- */
+  const dots = slides.map((slide, i) => {
+    const dot = document.createElement('button');
+    dot.type = 'button';
+    dot.className = 'dot';
+    dot.setAttribute('role', 'tab');
+    dot.setAttribute('aria-label', `Go to slide ${i + 1}`);
+    dot.addEventListener('click', () => goTo(i));
+    dotsWrap.appendChild(dot);
+    return dot;
   });
-}
 
-function onSplashTransitionEnd(event) {
-  if (event.target === splash && event.propertyName === 'transform') completeSplash();
-}
-
-function finishSplash({ immediate = false, focusMain = false } = {}) {
-  if (!splashStarted || splashFinished) return;
-  splashFinished = true;
-  splashFocusMain = focusMain;
-  window.clearTimeout(splashTimer);
-  if (immediate || reducedMotion.matches) {
-    completeSplash(focusMain);
-    return;
+  function render() {
+    deck.style.transform = `translateX(${-index * 100}vw)`;
+    slides.forEach((slide, i) => {
+      const active = i === index;
+      slide.classList.toggle('is-active', active);
+      slide.setAttribute('aria-hidden', active ? 'false' : 'true');
+      if ('inert' in slide) {
+        if (active) slide.removeAttribute('inert');
+        else slide.setAttribute('inert', '');
+      }
+    });
+    dots.forEach((dot, i) => dot.classList.toggle('is-active', i === index));
+    counterCurrent.textContent = String(index + 1).padStart(2, '0');
+    progressBar.style.width = `${((index + 1) / total) * 100}%`;
+    prevBtn.disabled = index === 0;
+    nextBtn.disabled = index === total - 1;
   }
-  splashSkip.disabled = true;
-  document.body.classList.add('splash-leaving');
-  splash.addEventListener('transitionend', onSplashTransitionEnd);
-  // A fallback also completes the intro if transition events are unavailable.
-  splashExitTimer = window.setTimeout(() => completeSplash(), 1000);
-}
 
-function startSplash() {
-  if (scrollRestorationBeforeSplash !== null) window.history.scrollRestoration = 'manual';
-  resetScrollToTop();
-  if (reducedMotion.matches) {
-    splash.hidden = true;
-    if (scrollRestorationBeforeSplash !== null) window.history.scrollRestoration = scrollRestorationBeforeSplash;
-    return;
+  function goTo(target, opts = {}) {
+    const next = Math.max(0, Math.min(total - 1, target));
+    if (next === index) return;
+    index = next;
+    render();
+    if (opts.focus && slides[index]) {
+      const heading = slides[index].querySelector('h1, h2');
+      if (heading) heading.setAttribute('tabindex', '-1');
+    }
+    if (!reducedMotion.matches && LOCK_MS) {
+      locked = true;
+      window.clearTimeout(goTo._t);
+      goTo._t = window.setTimeout(() => { locked = false; }, LOCK_MS);
+    }
   }
-  splashStarted = true;
-  splash.hidden = false;
-  document.body.classList.add('splash-active');
-  site.inert = true;
-  site.setAttribute('aria-hidden', 'true');
-  splash.focus({ preventScroll: true });
-  splashTimer = window.setTimeout(() => finishSplash(), 2300);
-}
+  const next = () => goTo(index + 1, { focus: true });
+  const prev = () => goTo(index - 1, { focus: true });
 
-splashSkip.addEventListener('click', () => finishSplash({ focusMain: true }));
-splash.addEventListener('keydown', (event) => {
-  if (splashFinished) return;
-  if (event.key === 'Escape') {
-    event.preventDefault();
-    finishSplash({ focusMain: true });
-  } else if (event.key === 'Tab') {
-    event.preventDefault();
-    splashSkip.focus();
+  /* ---- buttons ---- */
+  nextBtn.addEventListener('click', next);
+  prevBtn.addEventListener('click', prev);
+
+  /* ---- keyboard ---- */
+  const jumpKeys = {};
+  window.addEventListener('keydown', (e) => {
+    const tag = (e.target && e.target.tagName) || '';
+    if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+    switch (e.key) {
+      case 'ArrowRight': case 'ArrowDown': case 'PageDown': case ' ':
+        e.preventDefault(); next(); break;
+      case 'ArrowLeft': case 'ArrowUp': case 'PageUp':
+        e.preventDefault(); prev(); break;
+      case 'Home': e.preventDefault(); goTo(0); break;
+      case 'End': e.preventDefault(); goTo(total - 1); break;
+      case 'f': case 'F': toggleFullscreen(); break;
+      default:
+        if (/^[1-9]$/.test(e.key) && Number(e.key) <= total) goTo(Number(e.key) - 1);
+    }
+  });
+
+  /* ---- wheel (advances slides, no page scroll) ---- */
+  let wheelLock = false;
+  deck.addEventListener('wheel', (e) => {
+    const slide = slides[index];
+    const scrollable = slide.scrollHeight > slide.clientHeight + 4;
+    // let the user scroll inside a slide that genuinely overflows
+    if (scrollable) {
+      const atTop = slide.scrollTop <= 0;
+      const atBottom = slide.scrollTop + slide.clientHeight >= slide.scrollHeight - 1;
+      if (!(e.deltaY < 0 && atTop) && !(e.deltaY > 0 && atBottom)) return;
+    }
+    e.preventDefault();
+    if (wheelLock || locked) return;
+    if (Math.abs(e.deltaY) < 8 && Math.abs(e.deltaX) < 8) return;
+    const dir = (Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY) > 0 ? 1 : -1;
+    wheelLock = true;
+    window.setTimeout(() => { wheelLock = false; }, 720);
+    if (dir > 0) next(); else prev();
+  }, { passive: false });
+
+  /* ---- touch swipe ---- */
+  let touchX = null, touchY = null;
+  deck.addEventListener('touchstart', (e) => {
+    const t = e.changedTouches[0]; touchX = t.clientX; touchY = t.clientY;
+  }, { passive: true });
+  deck.addEventListener('touchend', (e) => {
+    if (touchX === null) return;
+    const t = e.changedTouches[0];
+    const dx = t.clientX - touchX, dy = t.clientY - touchY;
+    if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) {
+      if (dx < 0) next(); else prev();
+    }
+    touchX = touchY = null;
+  }, { passive: true });
+
+  /* ---- fullscreen ---- */
+  function toggleFullscreen() {
+    if (!document.fullscreenElement) {
+      (document.documentElement.requestFullscreen?.() || Promise.reject()).catch(() => {});
+    } else {
+      document.exitFullscreen?.();
+    }
   }
-});
-reducedMotion.addEventListener('change', (event) => {
-  if (event.matches) finishSplash({ immediate: true });
-});
+  fsBtn.addEventListener('click', toggleFullscreen);
 
-function updateExpandButton() {
-  const allExpanded = sections.every((section) => section.open);
-  expandButton.setAttribute('aria-expanded', String(allExpanded));
-  expandButton.querySelector('span').textContent = allExpanded ? 'Collapse all' : 'Expand all';
-}
-
-expandButton.addEventListener('click', () => {
-  const shouldExpand = !sections.every((section) => section.open);
-  sections.forEach((section) => { section.open = shouldExpand; });
-  updateExpandButton();
-});
-
-sections.forEach((section) => section.addEventListener('toggle', updateExpandButton));
-
-function prepareForPrint() {
-  finishSplash({ immediate: true });
-  if (statesBeforePrint === null) {
-    statesBeforePrint = sections.map((section) => section.open);
+  /* ---- stalite logo fallback ---- */
+  const staliteLogo = document.getElementById('stalite-logo');
+  const staliteFallback = document.getElementById('stalite-logo-fallback');
+  if (staliteLogo && staliteFallback) {
+    const fail = () => { staliteLogo.style.display = 'none'; staliteFallback.style.display = 'inline'; };
+    staliteLogo.addEventListener('error', fail);
+    if (staliteLogo.complete && staliteLogo.naturalWidth === 0) fail();
   }
-  sections.forEach((section) => { section.open = true; });
-  updateExpandButton();
-}
 
-function restoreAfterPrint() {
-  if (statesBeforePrint === null) return;
-  sections.forEach((section, index) => { section.open = statesBeforePrint[index]; });
-  statesBeforePrint = null;
-  updateExpandButton();
-}
-
-window.addEventListener('beforeprint', prepareForPrint);
-window.addEventListener('afterprint', restoreAfterPrint);
-printButton.addEventListener('click', () => {
-  prepareForPrint();
-  window.print();
-});
-updateExpandButton();
-
-const staliteLogo = document.querySelector('#stalite-logo');
-const staliteLogoFallback = document.querySelector('#stalite-logo-fallback');
-function showLogoFallback() {
-  staliteLogo.hidden = true;
-  staliteLogoFallback.hidden = false;
-}
-staliteLogo.addEventListener('error', showLogoFallback);
-staliteLogo.addEventListener('load', () => {
-  staliteLogo.hidden = false;
-  staliteLogoFallback.hidden = true;
-});
-if (staliteLogo.complete && staliteLogo.naturalWidth === 0) showLogoFallback();
-
-startSplash();
+  /* ---- init ---- */
+  render();
+  // expose for debugging / external control
+  window.__nutoviaDeck = { goTo, next, prev, get index() { return index; } };
+})();
