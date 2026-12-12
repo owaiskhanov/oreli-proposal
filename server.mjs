@@ -65,6 +65,6 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
     process.exitCode = 1;
   });
   server.listen(port, '0.0.0.0', () => {
-    console.log(`Orelli × Stalite proposal is ready on http://0.0.0.0:${port}`);
+    console.log(`Nutovia × Stalite presentation is ready on http://0.0.0.0:${port}`);
   });
 }
