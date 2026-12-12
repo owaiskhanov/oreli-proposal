@@ -161,8 +161,8 @@ svg { display: block; }
   border-radius: 999px;
 }
 .kicker--light {
-  color: #fff; background: rgba(255,255,255,.16);
-  border-color: rgba(255,255,255,.4);
+  color: var(--accent-deep); background: rgba(255,255,255,.74);
+  border-color: rgba(154,90,28,.28);
   backdrop-filter: blur(4px);
 }
 .display {
@@ -334,10 +334,12 @@ svg { display: block; }
   width: 18px; height: 2px; background: linear-gradient(90deg, var(--gold), var(--accent));
 }
 .step-num {
-  position: absolute; top: 17px; right: 18px;
-  display: grid; place-items: center; width: 30px; height: 30px;
-  border-radius: 50%; background: var(--ink); color: #fff;
-  font-size: 14px; font-weight: 600; font-family: var(--serif);
+  position: absolute; z-index: 1; top: 16px; right: 16px;
+  display: grid; place-items: center; width: 34px; height: 34px;
+  border: 1px solid rgba(255,255,255,.28); border-radius: 50%;
+  background: #241b12; color: #fff !important;
+  font-size: 16px; line-height: 1; font-weight: 700; font-family: var(--sans);
+  font-variant-numeric: tabular-nums; opacity: 1 !important; visibility: visible;
   box-shadow: 0 5px 12px -7px rgba(36,27,18,.65);
 }
 .step-icon {
@@ -387,8 +389,8 @@ svg { display: block; }
   color: var(--muted); letter-spacing: 1px;
 }
 .slide-index span { font-size: 13px; color: var(--line-strong); margin-left: 2px; }
-.slide-index--light { color: rgba(255,255,255,.85); }
-.slide-index--light span { color: rgba(255,255,255,.5); }
+.slide-index--light { color: var(--ink); }
+.slide-index--light span { color: var(--muted); }
 
 /* ================= NAV ================= */
 .decknav {
@@ -465,10 +467,22 @@ svg { display: block; }
   .brand-times, .brand-stalite { display: none; }
 }
 
-/* allow graceful internal scroll on very short/wide viewports */
+/* Keep content clear of the fixed controls on short screens. */
 @media (max-height: 620px) {
-  .slide { overflow-y: auto; }
-  .slide-inner { padding-top: calc(var(--topbar-h) + 18px); }
+  .slide { overflow-y: auto; justify-content: flex-start; }
+  .slide-inner {
+    flex: 0 0 auto;
+    padding-top: calc(var(--topbar-h) + 18px);
+    padding-bottom: calc(var(--nav-h) + 54px);
+  }
+  .slide-index { bottom: calc(var(--nav-h) + 22px); }
+  .decknav { gap: 10px; padding: 7px 10px; }
+}
+@media (max-height: 420px) {
+  .decknav { bottom: 8px; gap: 8px; padding: 5px 8px; }
+  .nav-btn { width: 36px; height: 36px; }
+  .dots { gap: 7px; }
+  .slide-inner { padding-bottom: 90px; }
 }
 
 /* ================= MOTION PREFERENCES ================= */
