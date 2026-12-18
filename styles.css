@@ -368,6 +368,101 @@ svg { display: block; }
   color: #E7BD78; box-shadow: inset 0 1px 0 rgba(255,255,255,.14);
 }
 
+/* ================= SOCIAL MEDIA PROPOSAL ================= */
+.social-slide {
+  overflow-x: hidden;
+  overflow-y: auto;
+  justify-content: flex-start;
+  scrollbar-gutter: stable;
+}
+.social-proposal {
+  flex: 0 0 auto;
+  max-width: 1440px;
+  padding-top: calc(var(--topbar-h) + 30px);
+  padding-bottom: calc(var(--nav-h) + 48px);
+}
+.social-heading { max-width: 920px; }
+.social-heading .kicker { margin-bottom: 8px; }
+.social-heading .display { max-width: 19ch; font-size: clamp(34px, 4vw, 52px); }
+.social-heading .lead { max-width: 76ch; margin-bottom: 16px; }
+.social-overview {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(280px, .85fr);
+  gap: clamp(24px, 4vw, 52px);
+  align-items: stretch;
+}
+.social-details { min-width: 0; }
+.social-fee {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 0;
+  border-top: 1px solid var(--line-strong);
+  border-bottom: 1px solid var(--line-strong);
+  color: var(--body);
+  font-size: 15px;
+}
+.social-fee strong {
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: clamp(30px, 3.4vw, 44px);
+  font-weight: 600;
+  white-space: nowrap;
+}
+.social-deliverables { margin-top: 14px; }
+.social-deliverables h3,
+.social-scope > h3 {
+  margin: 0 0 8px;
+  color: var(--ink);
+  font: 500 clamp(25px, 2.4vw, 32px)/1 var(--serif);
+}
+.social-deliverables dl { margin: 0; }
+.social-deliverables dl > div {
+  display: grid;
+  grid-template-columns: minmax(150px, .84fr) minmax(0, 1.16fr);
+  gap: 14px;
+  padding: 7px 0;
+  border-top: 1px solid var(--line);
+}
+.social-deliverables dt { color: var(--ink); font-size: 13px; font-weight: 700; }
+.social-deliverables dd { margin: 0; color: var(--body); font-size: 13px; line-height: 1.4; }
+.social-photo {
+  align-self: stretch;
+  min-height: 280px;
+  margin: 0;
+  overflow: hidden;
+  background: var(--cream);
+}
+.social-photo picture { display: block; width: 100%; height: 100%; }
+.social-photo img { display: block; width: 100%; height: 100%; min-height: 280px; object-fit: cover; }
+.social-scope { margin-top: 22px; }
+.social-scope-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px solid var(--line-strong);
+}
+.social-scope-grid article { padding: 10px 20px 4px 0; }
+.social-scope-grid h4 { margin: 0 0 4px; color: var(--ink); font-size: 14px; line-height: 1.2; font-weight: 700; }
+.social-scope-grid p { margin: 0; color: var(--body); font-size: 12px; line-height: 1.45; }
+
+@media (max-width: 900px) {
+  .social-overview { grid-template-columns: minmax(0, 1fr) minmax(220px, .7fr); gap: 24px; }
+  .social-scope-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 680px) {
+  .social-proposal { padding-top: calc(var(--topbar-h) + 20px); padding-bottom: calc(var(--nav-h) + 58px); }
+  .social-heading .display { font-size: clamp(35px, 10vw, 48px); }
+  .social-overview { grid-template-columns: 1fr; gap: 16px; }
+  .social-photo { min-height: 0; aspect-ratio: 4 / 3; }
+  .social-photo img { min-height: 0; }
+  .social-deliverables dl > div { grid-template-columns: minmax(112px, .8fr) minmax(0, 1.2fr); gap: 10px; }
+  .social-deliverables dt, .social-deliverables dd { font-size: 12px; }
+  .social-scope { margin-top: 20px; }
+  .social-scope-grid { grid-template-columns: 1fr; }
+  .social-scope-grid article { padding: 10px 0; border-bottom: 1px solid var(--line); }
+}
+
 /* ================= CASE STUDY ================= */
 .check-list { margin: 16px 0 0; padding: 0; list-style: none; display: grid; gap: 10px; }
 .check-list li { position: relative; padding-left: 28px; font-size: 14px; line-height: 1.5; color: var(--body); }
