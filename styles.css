@@ -436,14 +436,11 @@ svg { display: block; }
   align-self: stretch;
   min-height: 280px;
   margin: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  overflow: visible;
-  background: transparent;
+  overflow: hidden;
+  background: var(--cream);
 }
-.social-photo picture { display: block; flex: 1; min-height: 240px; }
-.social-photo img { display: block; width: 100%; height: 100%; min-height: 240px; object-fit: cover; }
+.social-photo picture { display: block; width: 100%; height: 100%; }
+.social-photo img { display: block; width: 100%; height: 100%; min-height: 280px; object-fit: cover; }
 .social-scope { margin-top: 22px; }
 .social-scope-grid {
   display: grid;
@@ -462,8 +459,7 @@ svg { display: block; }
   .social-proposal { padding-top: calc(var(--topbar-h) + 20px); padding-bottom: calc(var(--nav-h) + 58px); }
   .social-heading .display { font-size: clamp(35px, 10vw, 48px); }
   .social-overview { grid-template-columns: 1fr; gap: 16px; }
-  .social-photo { min-height: 0; aspect-ratio: auto; }
-  .social-photo picture { min-height: 0; aspect-ratio: 4 / 3; }
+  .social-photo { min-height: 0; aspect-ratio: 4 / 3; }
   .social-photo img { min-height: 0; }
   .social-deliverables dl > div { grid-template-columns: minmax(112px, .8fr) minmax(0, 1.2fr); gap: 10px; }
   .social-deliverables dt, .social-deliverables dd { font-size: 12px; }
@@ -472,26 +468,95 @@ svg { display: block; }
   .social-scope-grid article { padding: 10px 0; border-bottom: 1px solid var(--line); }
 }
 
-/* ================= SERVICE PRICE TAGS ================= */
-.service-price-tag {
-  display: inline-flex;
-  align-items: baseline;
-  gap: 8px;
-  width: fit-content;
-  margin: 0 0 14px;
-  padding: 9px 13px;
+/* ================= PRICING ================= */
+.pricing-slide { background: var(--cream); }
+.pricing-inner { max-width: 1360px; }
+.pricing-inner > .display { max-width: none; font-size: clamp(40px, 4.4vw, 60px); }
+.pricing-inner > .lead { margin-bottom: clamp(20px, 3vh, 32px); }
+.pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  align-items: stretch;
+}
+.pricing-card {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  padding: clamp(20px, 2.4vw, 32px);
+  border: 1px solid var(--line);
+  border-top: 2px solid var(--line-strong);
+  border-radius: 18px;
+  background: var(--paper);
+}
+.pricing-number {
+  color: var(--muted);
+  font: 400 11px/1.2 var(--sans);
+  letter-spacing: 1px;
+}
+.pricing-card h3 {
+  margin: 24px 0 0;
+  color: var(--ink);
+  font: 500 clamp(25px, 2.5vw, 34px)/1 var(--serif);
+  letter-spacing: -.3px;
+}
+.pricing-amount {
+  margin: 17px 0 15px;
+  color: var(--accent-deep);
+  font: 400 clamp(28px, 3vw, 40px)/1.1 var(--sans);
+  font-variant-numeric: lining-nums tabular-nums;
+  letter-spacing: -.7px;
+}
+.pricing-term { margin: 10px 0 -10px; color: var(--muted); font-size: 12px; }
+.pricing-points {
+  display: grid;
+  gap: 10px;
+  margin: auto 0 0;
+  padding: 14px 0 0;
+  list-style: none;
+  border-top: 1px solid var(--line);
+}
+.pricing-points li {
+  position: relative;
+  padding-left: 15px;
+  color: var(--body);
+  font-size: 12px;
+  line-height: 1.5;
+}
+.pricing-points li::before {
+  content: "";
+  position: absolute;
+  top: .55em;
+  left: 0;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+.ad-spend-tag {
+  align-self: flex-start;
+  margin-top: 14px;
+  padding: 5px 9px;
   border: 1px solid var(--line-strong);
   border-radius: 999px;
-  background: var(--paper);
   color: var(--accent-deep);
-  font: 400 16px/1.1 var(--sans);
+  font-size: 11px;
+  font-weight: 400;
   font-variant-numeric: lining-nums tabular-nums;
-  letter-spacing: .15px;
 }
-.service-price-tag--below { margin: 14px 0 0; }
-.service-price-note { color: var(--muted); font-size: 12px; font-weight: 400; }
+@media (max-width: 800px) {
+  .pricing-grid { gap: 10px; }
+  .pricing-card { padding: 17px 15px; }
+  .pricing-card h3 { font-size: clamp(23px, 3.6vw, 29px); }
+}
 @media (max-width: 680px) {
-  .service-price-tag { font-size: 15px; }
+  .pricing-inner { padding-top: calc(var(--topbar-h) + 24px); }
+  .pricing-inner > .display { font-size: clamp(38px, 10vw, 52px); }
+  .pricing-grid { grid-template-columns: 1fr; gap: 12px; }
+  .pricing-card { padding: 20px; }
+  .pricing-card h3 { margin-top: 12px; font-size: 29px; }
+  .pricing-amount { margin: 12px 0; font-size: 32px; }
+  .pricing-points { margin-top: 0; }
 }
 
 /* ================= SLIDE INDEX ================= */
@@ -607,7 +672,7 @@ svg { display: block; }
 /* Let product photography and useful content carry the proposal, not layers of UI decoration. */
 .slide[data-slide="2"],
 .slide[data-slide="4"],
-.slide[data-slide="5"] { background: var(--paper); }
+.slide[data-slide="6"] { background: var(--paper); }
 
 .kicker { letter-spacing: 1.35px; font-size: 10px; }
 .media-card {
