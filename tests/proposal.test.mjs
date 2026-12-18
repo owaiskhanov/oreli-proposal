@@ -10,9 +10,9 @@ const css = await readFile(new URL('../styles.css', import.meta.url), 'utf8');
 const js = await readFile(new URL('../app.js', import.meta.url), 'utf8');
 const manifest = JSON.parse(await readFile(new URL('../site.webmanifest', import.meta.url), 'utf8'));
 
- test('Nutovia proposal contains seven accessible horizontal presentation slides', () => {
-  assert.equal((html.match(/<section class="slide/g) || []).length, 7);
-  for (const heading of ['Our Main Goal', 'Website revamp &amp; higher cart value', 'Social media management', 'High-converting Meta ads', 'Choose the growth plan', 'More jars. Every cart.']) {
+ test('Nutovia proposal contains six accessible horizontal presentation slides', () => {
+  assert.equal((html.match(/<section class="slide/g) || []).length, 6);
+  for (const heading of ['Our Main Goal', 'Website revamp &amp; higher cart value', 'Social media management', 'High-converting Meta ads', 'More jars. Every cart.']) {
     assert.ok(html.includes(heading), `Missing slide content: ${heading}`);
   }
   assert.ok(html.includes('aria-label="Slide navigation"'));
@@ -75,10 +75,17 @@ test('proposal includes the requested Nutovia sales content and generated visual
   assert.ok(html.includes('3 to 5 posts across both formats'));
   assert.ok(html.includes('2 visits, targeting footage for 5 to 6 reels per visit'));
   assert.ok(html.includes('Scope of work'));
+  assert.ok(!html.includes('Choose the growth plan'));
+  assert.ok(!html.includes('pricing-slide'));
+  assert.ok(html.includes('counter-total'));
+  assert.ok(html.includes('₹30,000/-'));
+  assert.ok(html.includes('₹7,500/-'));
+  assert.ok(html.includes('service-price-tag--below'));
+  assert.equal((html.match(/class="service-price-tag/g) || []).length, 3);
   for (const phrase of ['Technical SEO foundations', 'SEO + AISO discovery', 'Google &amp; ChatGPT product mapping', 'Core Web Vitals', 'structured product data']) {
     assert.ok(html.includes(phrase), `Missing revamp scope: ${phrase}`);
   }
-  for (const price of ['₹15,000', '₹30,000', '₹7,500', 'Ad spend ₹28,500/-', '15 days']) {
+  for (const price of ['₹15,000/-', '₹30,000/-', '₹7,500/-', '15 days']) {
     assert.ok(html.includes(price), `Missing pricing detail: ${price}`);
   }
   for (const pointer of ['Creative testing', 'Relevant audiences', 'Retargeting', 'Measure and refine']) {
