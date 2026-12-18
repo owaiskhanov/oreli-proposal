@@ -10,21 +10,21 @@ const css = await readFile(new URL('../styles.css', import.meta.url), 'utf8');
 const js = await readFile(new URL('../app.js', import.meta.url), 'utf8');
 const manifest = JSON.parse(await readFile(new URL('../site.webmanifest', import.meta.url), 'utf8'));
 
- test('Nutovia proposal contains eight accessible horizontal presentation slides', () => {
-  assert.equal((html.match(/<section class="slide/g) || []).length, 8);
-  for (const heading of ['Our Main Goal', 'Website revamp &amp; higher cart value', 'Social media management', 'High-converting Meta ads', 'The complete customer journey', 'Poppy Blue Fragrances', 'More jars. Every cart.']) {
+ test('Nutovia proposal contains seven accessible horizontal presentation slides', () => {
+  assert.equal((html.match(/<section class="slide/g) || []).length, 7);
+  for (const heading of ['Our Main Goal', 'Website revamp &amp; higher cart value', 'Social media management', 'High-converting Meta ads', 'Choose the growth plan', 'More jars. Every cart.']) {
     assert.ok(html.includes(heading), `Missing slide content: ${heading}`);
   }
   assert.ok(html.includes('aria-label="Slide navigation"'));
   assert.ok(html.includes('id="dots" role="tablist"'));
 });
 
-test('domain metadata, social image, and favicon links use Nutovia.stalite.in', async () => {
-  assert.ok(html.includes('<link rel="canonical" href="https://nutovia.stalite.in/" />'));
-  assert.ok(html.includes('property="og:url" content="https://nutovia.stalite.in/"'));
-  assert.ok(html.includes('property="og:image" content="https://nutovia.stalite.in/assets/brand/social-share.png"'));
+test('domain metadata, social image, and favicon links use Nutovia.in', async () => {
+  assert.ok(html.includes('<link rel="canonical" href="https://nutovia.in/" />'));
+  assert.ok(html.includes('property="og:url" content="https://nutovia.in/"'));
+  assert.ok(html.includes('property="og:image" content="https://nutovia.in/assets/brand/social-share.png"'));
   assert.ok(html.includes('name="twitter:card" content="summary_large_image"'));
-  assert.ok(html.includes('name="twitter:image" content="https://nutovia.stalite.in/assets/brand/social-share.png"'));
+  assert.ok(html.includes('name="twitter:image" content="https://nutovia.in/assets/brand/social-share.png"'));
   const png = await readFile(new URL('../assets/brand/social-share.png', import.meta.url));
   assert.equal(png.toString('ascii', 1, 4), 'PNG');
   assert.equal(png.readUInt32BE(16), 1200);
@@ -69,14 +69,23 @@ test('proposal includes the requested Nutovia sales content and generated visual
   assert.ok(html.includes('srcset="assets/products-mobile.jpg"'));
   assert.ok(html.includes('srcset="assets/combo-mobile.jpg"'));
   assert.ok(html.includes('srcset="assets/social-management-mobile.jpg"'));
-  assert.ok(html.includes('Monthly service charge'));
-  assert.ok(html.includes('₹29,999'));
+  assert.ok(!html.includes('Monthly service charge'));
+  assert.ok(!html.includes('₹29,999'));
   assert.ok(html.includes('10 to 12 edited reels'));
   assert.ok(html.includes('3 to 5 posts across both formats'));
   assert.ok(html.includes('2 visits, targeting footage for 5 to 6 reels per visit'));
   assert.ok(html.includes('Scope of work'));
+  for (const phrase of ['Technical SEO foundations', 'SEO + AISO discovery', 'Google &amp; ChatGPT product mapping', 'Core Web Vitals', 'structured product data']) {
+    assert.ok(html.includes(phrase), `Missing revamp scope: ${phrase}`);
+  }
+  for (const price of ['₹15,000', '₹30,000', '₹7,500', 'Ad spend ₹28,500/-', '15 days']) {
+    assert.ok(html.includes(price), `Missing pricing detail: ${price}`);
+  }
+  for (const pointer of ['Creative testing', 'Relevant audiences', 'Retargeting', 'Measure and refine']) {
+    assert.ok(html.includes(pointer), `Missing Meta ads pointer: ${pointer}`);
+  }
   assert.ok(css.includes('background-image: url("assets/hero-mobile.jpg")'));
-  for (const phrase of ['palm-oil-free', '100g, 200g, 340g', 'zero refined sugar', 'health-conscious families', 'Content calendar']) {
+  for (const phrase of ['palm-oil-free', '100g, 200g, 340g', 'Content calendar']) {
     assert.ok(html.includes(phrase), `Missing requested proposal detail: ${phrase}`);
   }
   for (const file of ['hero.jpg', 'hero-mobile.jpg', 'products.jpg', 'products-mobile.jpg', 'combo.jpg', 'combo-mobile.jpg', 'meta-ads.jpg', 'seo.jpg', 'seo-mobile.jpg', 'social-management.jpg', 'social-management-mobile.jpg', 'poppy-blue.jpg']) {
