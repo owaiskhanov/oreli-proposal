@@ -12,7 +12,7 @@ const manifest = JSON.parse(await readFile(new URL('../site.webmanifest', import
 
  test('Nutovia proposal contains eight accessible horizontal presentation slides', () => {
   assert.equal((html.match(/<section class="slide/g) || []).length, 8);
-  for (const heading of ['Our Main Goal', 'Website revamp &amp; higher cart value', 'Be easier to find on search', 'High-converting Meta ads', 'The complete customer journey', 'Poppy Blue Fragrances', 'More jars. Every cart.']) {
+  for (const heading of ['Our Main Goal', 'Website revamp &amp; higher cart value', 'Social media management', 'High-converting Meta ads', 'The complete customer journey', 'Poppy Blue Fragrances', 'More jars. Every cart.']) {
     assert.ok(html.includes(heading), `Missing slide content: ${heading}`);
   }
   assert.ok(html.includes('aria-label="Slide navigation"'));
@@ -68,12 +68,18 @@ test('deck is horizontal, locked against vertical page scrolling, and navigable'
 test('proposal includes the requested Nutovia sales content and generated visuals', async () => {
   assert.ok(html.includes('srcset="assets/products-mobile.jpg"'));
   assert.ok(html.includes('srcset="assets/combo-mobile.jpg"'));
-  assert.ok(html.includes('srcset="assets/seo-mobile.jpg"'));
+  assert.ok(html.includes('srcset="assets/social-management-mobile.jpg"'));
+  assert.ok(html.includes('Monthly service charge'));
+  assert.ok(html.includes('₹29,999'));
+  assert.ok(html.includes('10 to 12 edited reels'));
+  assert.ok(html.includes('3 to 5 posts across both formats'));
+  assert.ok(html.includes('2 visits, targeting footage for 5 to 6 reels per visit'));
+  assert.ok(html.includes('Scope of work'));
   assert.ok(css.includes('background-image: url("assets/hero-mobile.jpg")'));
-  for (const phrase of ['palm-oil-free', '100g, 200g, 340g', 'zero refined sugar', 'health-conscious families', 'accurate details and links']) {
+  for (const phrase of ['palm-oil-free', '100g, 200g, 340g', 'zero refined sugar', 'health-conscious families', 'Content calendar']) {
     assert.ok(html.includes(phrase), `Missing requested proposal detail: ${phrase}`);
   }
-  for (const file of ['hero.jpg', 'hero-mobile.jpg', 'products.jpg', 'products-mobile.jpg', 'combo.jpg', 'combo-mobile.jpg', 'meta-ads.jpg', 'seo.jpg', 'seo-mobile.jpg', 'poppy-blue.jpg']) {
+  for (const file of ['hero.jpg', 'hero-mobile.jpg', 'products.jpg', 'products-mobile.jpg', 'combo.jpg', 'combo-mobile.jpg', 'meta-ads.jpg', 'seo.jpg', 'seo-mobile.jpg', 'social-management.jpg', 'social-management-mobile.jpg', 'poppy-blue.jpg']) {
     assert.ok((await stat(new URL(`../assets/${file}`, import.meta.url))).size > 0, `Missing visual: ${file}`);
   }
 });
@@ -88,7 +94,7 @@ test('static server serves the presentation, visuals and safe error responses', 
   assert.equal(page.status, 200);
   assert.match(page.headers.get('content-type'), /text\/html/);
   assert.match(await page.text(), /Nutovia/);
-  for (const [path, type] of [['styles.css', /text\/css/], ['app.js', /javascript/], ['assets/brand/favicon.ico', /image\/x-icon/], ['assets/brand/social-share.png', /image\/png/], ['site.webmanifest', /manifest\+json/]]) {
+  for (const [path, type] of [['styles.css', /text\/css/], ['app.js', /javascript/], ['assets/brand/favicon.ico', /image\/x-icon/], ['assets/brand/social-share.png', /image\/png/], ['assets/social-management.jpg', /image\/jpeg/], ['assets/social-management-mobile.jpg', /image\/jpeg/], ['site.webmanifest', /manifest\+json/]]) {
     const response = await fetch(`${base}/${path}`);
     assert.equal(response.status, 200, path);
     assert.match(response.headers.get('content-type'), type, path);
