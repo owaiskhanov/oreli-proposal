@@ -1,11 +1,11 @@
 # Nutovia × Stalite - Growth & Sales Proposal
 
-A six-slide, left-moving presentation website for Nutovia's end-to-end sales and marketing plan. Built to be viewed as a deck rather than a vertically scrolling page.
+A seven-slide, left-moving presentation website for Nutovia's end-to-end sales and marketing plan. Built to be viewed as a deck rather than a vertically scrolling page.
 
 ## Included
 
 - Horizontal slide navigation by arrow buttons, slide dots, keyboard (arrow keys, Space, Home/End, number keys), mouse wheel, and touch swipe.
-- Six slides covering the cover, main goal, website revamp and cart value, social media management, Meta ads, and close.
+- Seven slides covering the cover, main goal, website revamp and cart value, social media management, Meta ads, pricing, and close.
 - Generated product and campaign visuals in `assets/` and custom SVG iconography in the page.
 - Nutovia favicon set, web manifest, canonical URL, Open Graph and Twitter metadata, and a 1200×630 social share image.
 - Local DM Sans and Cormorant Garamond font files.
